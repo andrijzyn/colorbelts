@@ -1,0 +1,3 @@
+# built release zips (./build.sh)
+/dist/
+*.zip

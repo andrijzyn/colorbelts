@@ -1,0 +1,41 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.3.0
+Date: 2026-12-03
+  Optimizations:
+    - No more lag spikes: at most budget/12 color swaps per tick (5 by default); the rest wait for the next round.
+    - Areas are 8x8 tiles (at most 64 belts), so one area never takes long.
+    - Settled areas wait in a timer wheel instead of being visited every round, so they cost nothing while they wait.
+---------------------------------------------------------------------------------------------------
+Version: 1.2.0
+Date: 2026-12-01
+  Features:
+    - Startup setting "Paint belts in the world view": turn it off to keep belts looking normal and color them only on the map.
+---------------------------------------------------------------------------------------------------
+Version: 1.1.0
+Date: 2026-12-01
+  Features:
+    - Belt memory: a belt remembers what it carried and changes color only after several scans that show something else (runtime setting "Belt memory", default 20). Sparse or mixed belts no longer flicker.
+    - Colored items win over uncolored ones on a mixed belt (e.g. carbon next to asteroid chunks).
+    - "/cb2-rescan forget" also clears the belt memory.
+  Optimizations:
+    - Fixed budget of belts checked per tick (runtime setting, default 60, about 0.2 ms per tick) instead of 4 whole chunks per tick.
+    - Belts are scanned in 16x16 areas, so a dense area never causes a lag spike.
+    - Areas where no belt changed color are checked less and less often (down to every 64th round); building a belt there wakes them up again.
+    - Lane 2 is not read when lane 1 already confirms the belt's color.
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-11-29
+  Major Features:
+    - Rewritten for Factorio 2.1 (based on Colorful Belts by DellAquila, Unlicense).
+    - Automatic mode (default): belts are recolored by the item they carry.
+    - Ores and the items smelted directly from them get the ore's map color, so mods that recolor ores (e.g. Realistic Ores) recolor the belts too.
+    - Each color has its own map color, so belt lines are easy to tell apart on the map.
+    - Classic mode (startup setting): craftable colored belts in 11 colors, as in the original mod.
+  Features:
+    - Works for every belt tier, including modded tiers (Bob's Logistics etc.).
+    - Only the belt surface is recolored; arrows keep the tier color.
+    - Automatic mode keeps items, wires and circuit settings; a mined colored belt gives the plain belt; blueprints and pipette use the plain belt.
+    - Per-item color overrides (runtime setting), e.g. copper-plate=green, iron-plate=rust, stone=none.
+    - The map is refreshed where belts change color, also outside radar coverage.
+    - Classic mode: recipes to color and uncolor, colored upgrades to the next tier, recycler support.
+    - Command /cb2-rescan.
