@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.3.1
+Date: 2026-12-08
+  Bugfixes:
+    - Factorissimo: belts at factory entrances no longer get disconnected when they are recolored. Colored belts now connect to factory entrances, and a belt that is linked to a factory keeps its color, so Factorissimo does not rebuild the link and drop the items in transit on the floor.
+---------------------------------------------------------------------------------------------------
 Version: 1.3.0
 Date: 2026-12-03
   Optimizations:

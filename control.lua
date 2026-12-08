@@ -217,6 +217,32 @@ end
 
 local swaps_left = 0  -- per tick, set in on_tick
 
+-- Factorissimo links a belt at a factory entrance to the belt on the other side of the wall
+-- through a hidden "factory-linked-*" belt one tile away, along the belt. Swapping the belt
+-- makes Factorissimo tear that link down (spilling the items in transit on the floor) and
+-- build it again, so belts that are linked keep their color.
+local factorissimo = script.active_mods["factorissimo-2-notnotmelon"] ~= nil
+local LINK_PREFIX = "factory-linked-"
+
+local function factory_linked(e)
+  local p = e.position
+  local links = e.surface.find_entities_filtered{
+    area = {{p.x - 1.4, p.y - 1.4}, {p.x + 1.4, p.y + 1.4}},
+    type = "linked-belt",
+  }
+  for i = 1, #links do
+    local l = links[i]
+    if l.name:sub(1, #LINK_PREFIX) == LINK_PREFIX then
+      local q = l.position
+      local dx, dy = math.abs(q.x - p.x), math.abs(q.y - p.y)
+      if (dx < 0.1 and math.abs(dy - 1) < 0.1) or (dy < 0.1 and math.abs(dx - 1) < 0.1) then
+        return true
+      end
+    end
+  end
+  return false
+end
+
 local function check_belt(e, reset, max_strength, old, new)
   local name = e.name
   local base = base_of[name]
@@ -261,6 +287,7 @@ local function check_belt(e, reset, max_strength, old, new)
   end
   if not target or target == name then return nil, contrary end
   if e.to_be_deconstructed() or e.to_be_upgraded() then return nil, contrary end
+  if factorissimo and factory_linked(e) then return nil, false end
   if swaps_left <= 0 then return nil, true, true end  -- swap later
   swaps_left = swaps_left - 1
   local replaced = swap(e, target)
