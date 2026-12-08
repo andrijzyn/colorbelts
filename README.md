@@ -40,10 +40,12 @@ craftable colored belts in 11 colors, recipes to remove the color, and recycler 
 Console command: `/cb2-rescan` rescans all belts; `/cb2-rescan forget` also clears the belt
 memory.
 
-## Known issues
+## Compatibility
 
-- Factorissimo: belts going into or out of a factory building get disconnected when they are
-  recolored ([report](https://mods.factorio.com/mod/ColorfulBelts2/discussion/6b11e68e6a289895331e3023)).
+- Factorissimo 3: colored belts connect to factory entrances. A belt that is linked to a factory
+  entrance keeps its color: recoloring it would make Factorissimo rebuild the link and drop the
+  items in transit on the floor. Fixed in 1.3.1
+  ([report](https://mods.factorio.com/mod/ColorfulBelts2/discussion/6b11e68e6a289895331e3023)).
 
 ## Reporting a problem
 

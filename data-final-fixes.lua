@@ -427,6 +427,27 @@ for _, t in ipairs(tiers) do
   end
 end
 
+-- Factorissimo: it connects a belt to a factory entrance through a hidden linked belt named
+-- "factory-linked-<belt>", made in data-updates for every belt that exists then. Our variants
+-- come later, so give each one a copy of its plain belt's twin; without it Factorissimo
+-- refuses to connect a colored belt and the entrance stays cut off.
+for _, t in ipairs(tiers) do
+  local link = data.raw["linked-belt"]["factory-linked-" .. t.name]
+  if link then
+    for _, color in ipairs(colors) do
+      local name = cname(color, t.name)
+      local e = data.raw["transport-belt"][name]
+      if e and not data.raw["linked-belt"]["factory-linked-" .. name] then
+        local twin = table.deepcopy(link)
+        twin.name = "factory-linked-" .. name
+        twin.localised_name = e.localised_name
+        twin.belt_animation_set = table.deepcopy(e.belt_animation_set)
+        data:extend({twin})
+      end
+    end
+  end
+end
+
 -- Recycler support (Space Age): colored belt recycles back into the plain belt.
 if recycling and recycling.generate_recycling_recipe then
   for _, r in ipairs(new_recipes) do
